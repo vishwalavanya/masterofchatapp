@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Highlight animation for replied messages */
+.highlight-message {
+  animation: highlightFade 2s ease-in-out;
+}
+
+@keyframes highlightFade {
+  0% {
+    background-color: rgba(59, 130, 246, 0.3);
+    transform: scale(1.02);
+  }
+  50% {
+    background-color: rgba(59, 130, 246, 0.2);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+
+@keyframes fall-emoji {
+  0% {
+    transform: translateY(-60px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100vh + 60px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fall-text {
+  0% {
+    transform: translateX(-50%) translateY(-100px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(calc(100vh + 100px));
+    opacity: 0;
+  }
+}
+
+.animate-fall-emoji {
+  animation: fall-emoji 2s ease-in forwards;
+}
+
+.animate-fall-text {
+  animation: fall-text 3s ease-in-out forwards;
+}
